@@ -1,0 +1,44 @@
+{
+  "configurations": [
+
+
+    {
+      "type": "coreclr",
+      "request": "launch",
+      "name": "Launch ASP.NET Core Minimal API",
+      "program": "${workspaceFolder}/bin/Debug/net9.0/${input:executableFile}",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+      ,
+      "launchBrowser": {
+        "enabled": true,
+        "args": "http://localhost:5000",
+        "windows": {
+         "command": "cmd.exe",
+         "args": "/C start http://localhost:5000"
+        },
+        "osx": {
+          "command": "open"
+        },
+        "linux": {
+          "command": "xdg-open"
+        }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "type": "pickString",
+      "id": "executableFile",
+      "description": "Select the executable to debug",
+      "options": [
+        "minimal-api.dll",
+        "minimal-api.exe"
+      ]
+    }
+  ]
+}
